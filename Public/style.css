@@ -1,0 +1,242 @@
+/* public/style.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+:root {
+    --primary-color: #1DA1F2;
+    --background-color: #f0f2f5;
+    --card-background: #ffffff;
+    --text-color: #14171a;
+    --subtle-text: #657786;
+    --border-color: #e1e8ed;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    margin: 0;
+}
+
+header {
+    text-align: center;
+    padding: 20px;
+    background-color: var(--card-background);
+    border-bottom: 1px solid var(--border-color);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2em;
+}
+
+header p {
+    margin: 5px 0 0;
+    color: var(--subtle-text);
+}
+
+.main-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 20px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card {
+    background: var(--card-background);
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+}
+
+/* Sidebar Styling */
+.sidebar h2 {
+    margin-top: 0;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+#add-account-form {
+    display: flex;
+    gap: 10px;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    flex-grow: 1;
+    padding: 0 15px;
+    transition: box-shadow 0.2s;
+}
+.input-group:focus-within {
+    box-shadow: 0 0 0 2px rgba(29, 161, 242, 0.5);
+}
+
+#handle-input {
+    border: none;
+    outline: none;
+    padding: 10px 5px;
+    font-size: 1em;
+    width: 100%;
+    background: transparent;
+}
+
+#add-account-form button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+#add-account-form button:hover {
+    background-color: #1a91da;
+}
+
+#form-message {
+    text-align: center;
+    margin-top: 10px;
+    height: 1em;
+    font-size: 0.9em;
+}
+
+#accounts-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#accounts-list li {
+    padding: 8px;
+    border-radius: 8px;
+    font-weight: 500;
+}
+#accounts-list li:nth-child(odd) {
+    background-color: #f7f9fa;
+}
+
+/* Tweet Feed Styling */
+.tweet-card {
+    background-color: var(--card-background);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 15px;
+    animation: fadeIn 0.5s ease-in-out;
+}
+.tweet-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+.tweet-author a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 700;
+}
+.tweet-date {
+    font-size: 0.9em;
+    color: var(--subtle-text);
+}
+.tweet-text {
+    font-size: 1em;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    margin-bottom: 20px;
+}
+.tweet-actions {
+    display: flex;
+    gap: 10px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 15px;
+}
+.tweet-actions a, .tweet-actions button {
+    flex: 1;
+    text-align: center;
+    padding: 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    background: none;
+    cursor: pointer;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--subtle-text);
+    transition: all 0.2s;
+}
+.tweet-actions a:hover, .tweet-actions button:hover {
+    background-color: #f7f9fa;
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+
+/* Modal Styling */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: none; /* Changed to none */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.modal-overlay.visible {
+    display: flex; /* This class will show the modal */
+}
+.modal-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 16px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 2em;
+    cursor: pointer;
+    color: var(--subtle-text);
+}
+#modal-qr-container img {
+    width: 200px;
+    height: 200px;
+    border: 1px solid var(--border-color);
+}
+
+
+/* Loader and Animations */
+.loader {
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid var(--primary-color);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+    margin: 40px auto;
+}
+@keyframes spin { 100% { transform: rotate(360deg); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .main-layout {
+        grid-template-columns: 1fr;
+    }
+}

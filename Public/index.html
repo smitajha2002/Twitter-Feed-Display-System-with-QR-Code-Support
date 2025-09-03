@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Twitter Feed</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+</head>
+<body>
+    <header>
+        <h1>🚀 Live Twitter Feed</h1>
+        <p>A real-time display of your favorite Twitter accounts.</p>
+    </header>
+
+    <div class="main-layout">
+        <aside class="sidebar">
+            <div class="form-container card">
+                <h2>Add Account</h2>
+                <form id="add-account-form">
+                    <div class="input-group">
+                        <span>@</span>
+                        <input type="text" id="handle-input" placeholder="e.g., Google" required />
+                    </div>
+                    <button type="submit">Add Account</button>
+                </form>
+                <p id="form-message"></p>
+            </div>
+
+            <div class="accounts-container card">
+                <h2>Tracking Accounts</h2>
+                <ul id="accounts-list">
+                    </ul>
+            </div>
+        </aside>
+
+        <main id="tweets-container" class="feed">
+            <div class="loader"></div>
+        </main>
+    </div>
+
+    <div id="qr-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button id="modal-close-button" class="modal-close">&times;</button>
+            <h3>Scan to view Tweet</h3>
+            <div id="modal-qr-container">
+                <img id="modal-qr-image" src="" alt="QR Code" />
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
